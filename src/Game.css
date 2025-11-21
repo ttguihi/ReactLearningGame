@@ -1,0 +1,149 @@
+/* src/Game.css */
+
+:root {
+  /* 配色方案：莫兰迪色系/极简风格 */
+  --bg-color: #474747;       /* 暖调米白背景 */
+  --board-bg: #ffffff;       /* 棋盘背景 */
+  --text-primary: #2c3e50;   /* 深蓝灰文字，比纯黑更柔和 */
+  --text-secondary: #95a5a6; /* 浅灰辅助文字 */
+  --accent-color: #d4a373;   /* 柔和的焦糖色/金棕色，用于高亮 */
+  --square-border: #6820208c;  /* 极淡的边框 */
+  --shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.05); /* 弥散阴影 */
+}
+
+body {
+  background-color: var(--bg-color);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-primary);
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* 游戏主容器 */
+.game {
+  display: flex;
+  flex-direction: row;
+  gap: 4rem; /* 增加间距，产生呼吸感 */
+  align-items: flex-start;
+  padding: 2rem;
+}
+
+/* 响应式：手机端上下排列 */
+@media (max-width: 768px) {
+  .game {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+}
+
+/* 棋盘区域 */
+.game-board {
+  background: var(--board-bg);
+  padding: 2rem;
+  border-radius: 20px; /* 大圆角 */
+  box-shadow: var(--shadow-soft); /* 悬浮感 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 状态栏 */
+.status {
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase; /* 大写显得更现代 */
+}
+
+/* 棋盘行 */
+.board-row {
+  display: flex;
+}
+
+/* 单个方块按钮 */
+.square {
+  background: #fff;
+  border: 1px solid var(--square-border);
+  float: left;
+  font-size: 2.5rem; /* 大字体 */
+  font-weight: 300;  /* 纤细字体，显得优雅 */
+  line-height: 80px;
+  height: 80px;
+  width: 80px;
+  margin-right: -1px;
+  margin-top: -1px;
+  padding: 0;
+  text-align: center;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: all 0.2s ease; /* 平滑过渡 */
+}
+
+/* 去掉按钮默认的轮廓 */
+.square:focus {
+  outline: none;
+  background-color: #fafafa;
+}
+
+/* 鼠标悬停效果 */
+.square:hover {
+  background-color: #fdfdfd;
+  z-index: 1; /* 悬停时浮起 */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+/* 针对 X 和 O 的微调（可选，如果想要区分颜色） */
+/* 这需要我们在 React 中稍微改动一下 Square 组件，见下文 */
+.square.is-x {
+  color: #546e7a; /* 蓝灰色 */
+}
+.square.is-o {
+  color: #c08457; /* 陶土色 */
+}
+
+/* 游戏信息/历史记录区域 */
+.game-info {
+  margin-top: 1rem;
+}
+
+.game-info ol {
+  padding-left: 0;
+  list-style: none; /* 去掉默认数字列表 */
+}
+
+.game-info li {
+  margin-bottom: 0.8rem;
+}
+
+/* 历史记录按钮 - 极简风格 */
+.game-info button {
+  background: transparent;
+  border: none;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.game-info button:hover {
+  background-color: rgba(0, 0, 0, 0.03);
+  color: var(--text-primary);
+}
+
+/* 当前步骤的文本 */
+.game-info p {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  color: var(--accent-color); /* 使用强调色 */
+  font-weight: 600;
+}
